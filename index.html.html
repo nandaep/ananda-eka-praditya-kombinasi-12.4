@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>MPI Matematika – Kombinasi (Worm Zone)</title>
+<meta name="claude:search" content="Media pembelajaran interaktif matematika materi kombinasi untuk SMA kelas XI. Siswa membaca materi, rumus, contoh soal, lalu mengerjakan 10 soal pilihan ganda bergaya game cacing Worm Zone dengan poin, hasil otomatis, refleksi, dan penutup. Tampilan hijau ceria, responsif untuk HP, tablet, dan laptop.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--card:#fffef5;--ink:#1d3b1f;--soft:#e8f6d8;--g:#2fb344;--y:#ffd43b;--b:#2f8cff;--r:#ef4444;--p:#8b5cf6;--line:#cfe8b8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#1f2d22;--ink:#e9f7e6;--soft:#2a3d2c;--line:#3d5a40}}
+:root[data-theme="dark"]{--card:#1f2d22;--ink:#e9f7e6;--soft:#2a3d2c;--line:#3d5a40}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#5bbf4a;background-image:radial-gradient(circle at 20% 20%,#7ad45f 0 12%,transparent 13%),radial-gradient(circle at 80% 70%,#4fae3f 0 14%,transparent 15%),repeating-linear-gradient(45deg,#62c64f 0 28px,#58b948 28px 56px)}
+.fruit{position:fixed;font-size:2rem;opacity:.55;animation:fl 6s ease-in-out infinite;pointer-events:none}
+@keyframes fl{50%{transform:translateY(-14px) rotate(12deg)}}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:.6rem;align-items:center;padding:.5rem .8rem;background:#1f6b2a;color:#fff}
+header b{font-size:.9rem;white-space:nowrap}
+#bar{flex:1;height:14px;background:#0d3d15;border-radius:9px;overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,var(--y),var(--r));transition:width .5s}
+header button{background:none;border:0;font-size:1.3rem;cursor:pointer}
+main{max-width:980px;margin:0 auto;padding:1rem}
+section{display:none;background:var(--card);border:4px solid #1f6b2a;border-radius:22px;padding:clamp(1rem,3vw,2rem);box-shadow:0 8px 0 #1f6b2a;animation:pop .35s}
+section.on{display:block}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+h1,h2,h3{margin:.2em 0 .5em;line-height:1.2}
+h1{font-size:clamp(1.5rem,5vw,2.6rem);color:var(--g)}
+h2{font-size:clamp(1.3rem,3.5vw,1.9rem);color:var(--b)}
+.btn{display:inline-block;border:0;border-radius:16px;padding:.8rem 1.3rem;font:inherit;font-weight:800;color:#fff;background:var(--g);box-shadow:0 5px 0 #1b7a2b;cursor:pointer;margin:.3rem .3rem .5rem 0;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #1b7a2b}
+.btn.y{background:var(--y);color:#4a3b00;box-shadow:0 5px 0 #c9a210}.btn.b{background:var(--b);box-shadow:0 5px 0 #1a62bd}.btn.r{background:var(--r);box-shadow:0 5px 0 #b02323}.btn.p{background:var(--p);box-shadow:0 5px 0 #5f35c4}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.home{display:grid;gap:1rem;text-align:center;justify-items:center}
+@media (orientation:landscape) and (min-width:760px){.home{grid-template-columns:1fr 1fr;text-align:left;justify-items:start}.home .art{justify-self:center}}
+.sub{font-size:1.2rem;font-weight:800;color:var(--p)}
+.slogan{background:var(--y);color:#4a3b00;border-radius:14px;padding:.5rem .9rem;font-weight:800;display:inline-block}
+input[type=text],textarea,select{width:100%;padding:.7rem;border:3px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink);margin:.25rem 0}
+.worm{display:flex;align-items:center;flex-wrap:wrap;max-width:100%}
+.seg{width:34px;height:34px;border-radius:50%;margin-left:-8px;border:3px solid rgba(0,0,0,.25);animation:wig 1s ease-in-out infinite}
+.seg.h{margin-left:0;position:relative;width:44px;height:44px;order:99}
+.seg.h::before,.seg.h::after{content:"";position:absolute;top:9px;width:11px;height:11px;background:#fff;border-radius:50%;box-shadow:inset 3px 0 0 #111}
+.seg.h::before{left:6px}.seg.h::after{right:6px}
+@keyframes wig{50%{transform:translateY(-9px)}}
+.big .seg{width:46px;height:46px}.big .seg.h{width:60px;height:60px}.big .seg.h::before,.big .seg.h::after{top:14px;width:15px;height:15px}
+.box{background:var(--soft);border-left:8px solid var(--g);border-radius:12px;padding:.8rem 1rem;margin:.7rem 0}
+.formula{font-size:clamp(1.1rem,3.5vw,1.8rem);font-weight:900;text-align:center;background:#1f6b2a;color:var(--y);padding:1rem;border-radius:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.8rem}
+.tabs button{border:3px solid var(--g);background:var(--card);color:var(--ink);border-radius:12px;padding:.45rem .8rem;font:inherit;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--g);color:#fff}
+.pane{display:none}.pane.on{display:block}
+table{width:100%;border-collapse:collapse}
+th,td{border:3px solid var(--line);padding:.6rem;vertical-align:top;text-align:left}
+th.k{background:var(--b);color:#fff}th.p{background:var(--p);color:#fff}
+.chip{display:inline-block;padding:.3rem .7rem;border-radius:20px;color:#fff;font-weight:800;margin:.15rem}
+.opt{display:flex;gap:.6rem;align-items:center;width:100%;text-align:left;border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:.65rem .8rem;margin:.35rem 0;font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--b)}.opt.sel{border-color:var(--b);background:var(--soft)}.opt.ok{border-color:var(--g);background:#c8f2cd;color:#0d3d15}.opt.no{border-color:var(--r);background:#fcd0d0;color:#5a0d0d}
+.opt i{font-style:normal;font-weight:900;background:var(--y);color:#4a3b00;border-radius:50%;min-width:2rem;height:2rem;display:grid;place-items:center}
+.hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem;font-weight:800}
+.fb{border-radius:14px;padding:.8rem;margin:.6rem 0;font-weight:700}.fb.ok{background:#c8f2cd;color:#0d3d15}.fb.no{background:#fde2c8;color:#5a2a0d}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin:.8rem 0}
+.stat{background:var(--soft);border-radius:14px;padding:.7rem;text-align:center;font-weight:800}.stat span{display:block;font-size:1.8rem;color:var(--b)}
+.rf{margin:.9rem 0;padding-bottom:.6rem;border-bottom:2px dashed var(--line)}
+.rf label{display:inline-block;margin-right:.8rem}
+.gift{font-size:3rem;animation:gf .8s}@keyframes gf{from{transform:scale(0) rotate(-90deg)}}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div id="fr"></div>
+<header><b>🐛 MPI Kombinasi</b><div id="bar"><div id="fill"></div></div><b id="pg">0%</b><button id="snd" title="Suara" aria-label="Suara">🔊</button></header>
+<main>
+
+<section id="home" class="on"><div class="home"><div>
+<h1>MEDIA PEMBELAJARAN INTERAKTIF MATEMATIKA</h1>
+<div class="sub">MATERI KOMBINASI</div>
+<p class="slogan">“BELAJAR KOMBINASI, KUMPULKAN POIN, JADI JUARA!”</p>
+<label for="nama"><b>Nama siswa</b></label><input type="text" id="nama" placeholder="Tulis namamu" maxlength="40">
+<label for="kelas"><b>Kelas</b></label><input type="text" id="kelas" placeholder="Contoh: XI IPA 1" maxlength="20">
+<p id="err" class="hide" style="color:var(--r);font-weight:800">Isi nama dan kelas dulu ya!</p>
+<button class="btn" id="mulai">▶ MULAI BELAJAR</button><button class="btn y" data-go="petunjuk">📖 PETUNJUK PENGGUNAAN</button>
+</div><div class="art big" id="homeWorm"></div></div></section>
+
+<section id="petunjuk"><h2>📖 Petunjuk Penggunaan</h2>
+<div class="box"><ol><li>Isi nama dan kelas, lalu tekan <b>MULAI BELAJAR</b>.</li><li>Baca tujuan pembelajaran, lalu pelajari materi pada tab A sampai E.</li><li>Kerjakan 10 soal. Pilih jawaban, tekan <b>KIRIM JAWABAN</b>, baca pembahasan, lalu <b>LANJUTKAN</b>.</li><li>Jawaban benar = 10 poin dan cacingmu bertambah panjang.</li><li>Lihat hasil, isi refleksi, lalu selesai. Bar di atas menunjukkan progres belajarmu.</li><li>Tombol 🔊 untuk menyalakan atau mematikan suara.</li></ol></div>
+<button class="btn" data-go="home">⬅ KEMBALI</button></section>
+
+<section id="tujuan"><h2>🎯 Tujuan Pembelajaran</h2><p>Setelah mengikuti pembelajaran ini, siswa diharapkan mampu:</p>
+<div class="box"><ol><li>Menjelaskan pengertian kombinasi.</li><li>Memahami konsep dasar kombinasi dalam kaidah pencacahan.</li><li>Mengetahui rumus kombinasi dan cara menggunakannya.</li><li>Membedakan permutasi dan kombinasi.</li><li>Menghitung banyaknya cara memilih sejumlah objek dari sekumpulan objek.</li><li>Menyelesaikan permasalahan sehari-hari yang berkaitan dengan kombinasi.</li></ol></div>
+<button class="btn" data-go="materi">LANJUT KE MATERI ➡</button></section>
+
+<section id="materi"><h2>📚 Pembahasan Materi</h2>
+<div class="tabs" id="tabs"><button class="on">A. Pengertian</button><button>B. Rumus</button><button>C. Faktorial</button><button>D. Contoh Soal</button><button>E. Beda dengan Permutasi</button></div>
+<div class="pane on"><h3>Pengertian Kombinasi</h3><div class="box">Kombinasi adalah cara memilih beberapa objek dari sekumpulan objek <b>tanpa memperhatikan urutan</b>.</div>
+<p><b>Contoh:</b> Dari 3 siswa, yaitu Andi, Budi, dan Citra, akan dipilih 2 orang untuk menjadi anggota kelompok. Pemilihan Andi dan Budi sama dengan Budi dan Andi karena urutannya tidak diperhatikan.</p>
+<p><span class="chip" style="background:var(--b)">Andi + Budi</span><span class="chip" style="background:var(--p)">Andi + Citra</span><span class="chip" style="background:var(--g)">Budi + Citra</span> → 3 kombinasi</p></div>
+<div class="pane"><h3>Rumus Kombinasi</h3><div class="formula">C(n,r) = n! / (r! × (n − r)!)</div>
+<div class="box"><b>Keterangan:</b><ul><li>n = jumlah seluruh objek.</li><li>r = jumlah objek yang dipilih.</li><li>! = faktorial.</li></ul></div></div>
+<div class="pane"><h3>Pengertian Faktorial</h3><div class="box">Faktorial merupakan perkalian bilangan asli secara berurutan sampai angka 1.</div>
+<p><b>Contoh:</b> 5! = 5 × 4 × 3 × 2 × 1 = 120.</p><p>Coba hitung sendiri: <input type="text" id="fin" style="width:6rem" placeholder="n"> ! = <b id="fout">?</b></p></div>
+<div class="pane"><h3>Contoh Soal dan Pembahasan</h3>
+<div class="box"><b>Contoh 1.</b> Dari 5 siswa akan dipilih 2 siswa untuk menjadi perwakilan kelas. Berapa banyak cara memilihnya?<br><br>Diketahui: n = 5, r = 2<br>C(5,2) = 5! / (2! × 3!)<br>= (5 × 4) / (2 × 1) = 20 / 2 = <b>10 cara</b>.<br>Jadi, banyak cara memilih 2 siswa adalah 10 cara.</div>
+<div class="box"><b>Contoh 2.</b> Sebuah kelompok memiliki 6 anggota. Akan dipilih 3 orang untuk mengikuti perlombaan. Berapa banyak cara memilihnya?<br><br>C(6,3) = 6! / (3! × 3!)<br>= (6 × 5 × 4) / (3 × 2 × 1) = 120 / 6 = <b>20 cara</b>.<br>Jadi, terdapat 20 cara memilih anggota.</div>
+<p><b>Kalkulator mini:</b> n = <input type="text" id="cn" style="width:4.5rem" value="5"> r = <input type="text" id="cr" style="width:4.5rem" value="2"> → C(n,r) = <b id="cout">10</b></p></div>
+<div class="pane"><h3>Perbedaan Kombinasi dan Permutasi</h3>
+<table><tr><th class="k">KOMBINASI 🍎🍇</th><th class="p">PERMUTASI 🍎→🍇</th></tr>
+<tr><td>Urutan <b>tidak</b> diperhatikan.</td><td>Urutan <b>diperhatikan</b>.</td></tr>
+<tr><td>Digunakan untuk memilih anggota kelompok.</td><td>Digunakan untuk menyusun atau menentukan posisi.</td></tr>
+<tr><td>Contoh: memilih 2 siswa untuk menjadi anggota tim.</td><td>Contoh: memilih ketua dan wakil ketua.</td></tr>
+<tr><td><span class="chip" style="background:var(--b)">A+B</span> = <span class="chip" style="background:var(--b)">B+A</span> (sama, dihitung 1)</td><td><span class="chip" style="background:var(--p)">A→B</span> ≠ <span class="chip" style="background:var(--p)">B→A</span> (beda, dihitung 2)</td></tr></table>
+<p class="box">Tips: tanyakan “kalau urutannya ditukar, hasilnya beda?” Jika <b>tidak</b> beda → kombinasi.</p></div>
+<button class="btn b" id="mprev">⬅ SEBELUMNYA</button><button class="btn" id="mnext">BERIKUTNYA ➡</button></section>
+
+<section id="latihan"><div class="hud"><span id="qn">Soal 1/10</span><span id="sc">⭐ Poin: 0</span></div>
+<div class="worm" id="qworm" style="margin:.8rem 0 .8rem 8px"></div>
+<h3 id="qt"></h3><div id="qo"></div><div id="qf"></div>
+<button class="btn y" id="kirim" disabled>KIRIM JAWABAN</button><button class="btn hide" id="lanjut">LANJUTKAN ➡</button></section>
+
+<section id="hasil"><h2>🏆 Hasil Latihan</h2><div class="worm big" id="hworm" style="margin:.5rem 0 .5rem 8px"></div><div class="gift">🎁🏅</div>
+<p>Selamat, <b id="hn"></b>! Ini hasil latihanmu:</p>
+<div class="stats"><div class="stat"><span id="hb">0</span>Benar</div><div class="stat"><span id="hs">0</span>Salah</div><div class="stat"><span id="hv">0</span>Nilai (maks. 100)</div><div class="stat"><span id="hp">0%</span>Keberhasilan</div></div>
+<div class="box" id="hm"></div>
+<button class="btn" data-go="refleksi">ISI REFLEKSI ➡</button><button class="btn y" id="ulq">🔁 ULANGI LATIHAN</button></section>
+
+<section id="refleksi"><h2>💭 Refleksi Pembelajaran</h2><div id="rf"></div><button class="btn" id="rsave">SIMPAN REFLEKSI ➡</button></section>
+
+<section id="penutup" style="text-align:center"><h1>SELAMAT! KAMU TELAH MENYELESAIKAN PEMBELAJARAN</h1>
+<div class="worm big" id="pworm" style="justify-content:center;margin:1rem 0"></div>
+<p style="font-size:1.1rem">Terima kasih, <b id="pn"></b>, telah mengikuti pembelajaran kombinasi. Terus berlatih ya!</p>
+<div class="stat" style="max-width:240px;margin:auto">Nilai Akhir<span id="pv">0</span></div><br>
+<button class="btn y" id="ulang">🔁 ULANGI PEMBELAJARAN</button><button class="btn b" id="menu">🏠 KEMBALI KE MENU UTAMA</button></section>
+</main>
+<script>
+(function(){
+var COL=["#ef4444","#ffd43b","#2fb344","#2f8cff","#8b5cf6","#ff8a3d","#ec4899"];
+var $=function(i){return document.getElementById(i)};
+var ORDER=["home","tujuan","materi","latihan","hasil","refleksi","penutup"];
+var snd=true,ac=null;
+function beep(f,d,t){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type=t||"square";o.frequency.value=f;g.gain.value=.06;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function tune(a){a.forEach(function(f,i){setTimeout(function(){beep(f,.12)},i*110)})}
+$("snd").onclick=function(){snd=!snd;this.textContent=snd?"🔊":"🔇";beep(600,.1)};
+function worm(n){var h="";for(var i=0;i<n;i++)h+='<span class="seg" style="background:'+COL[i%7]+';animation-delay:'+(i*.12)+'s"></span>';return h+'<span class="seg h" style="background:#2fb344"></span>'}
+$("homeWorm").innerHTML='<div class="worm big">'+worm(8)+'</div><div style="font-size:2.4rem;margin-top:.5rem">🍎🍇🍒🍊🍓</div>';
+var fr="🍎🍇🍒🍊🍓🍉🍋";for(var i=0;i<12;i++){var s=document.createElement("span");s.className="fruit";s.textContent=fr[(i*2)%fr.length]+(fr[(i*2+1)%fr.length]||"");s.textContent=Array.from(fr)[i%7];s.style.left=(i*8.5%96)+"%";s.style.top=(i*37%90)+"%";s.style.animationDelay=(i*.5)+"s";$("fr").appendChild(s)}
+var st={nama:"",kelas:"",i:0,skor:0,ok:0,pick:-1,done:false};
+function show(id){document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===id)});var k=ORDER.indexOf(id);if(k>=0){var p=Math.round(k/6*100);$("fill").style.width=p+"%";$("pg").textContent=p+"%"}window.scrollTo({top:0,behavior:"smooth"});beep(520,.08)}
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
+$("mulai").onclick=function(){var n=$("nama").value.trim(),k=$("kelas").value.trim();if(!n||!k){$("err").classList.remove("hide");return}$("err").classList.add("hide");st.nama=n;st.kelas=k;tune([523,659,784]);show("tujuan")};
+// materi
+var tabs=$("tabs").children,panes=document.querySelectorAll(".pane"),ti=0;
+function tab(n){ti=Math.max(0,Math.min(4,n));for(var i=0;i<5;i++){tabs[i].classList.toggle("on",i===ti);panes[i].classList.toggle("on",i===ti)}$("mprev").disabled=ti===0;$("mnext").textContent=ti===4?"MULAI LATIHAN 🐛":"BERIKUTNYA ➡"}
+for(var j=0;j<5;j++)(function(j){tabs[j].onclick=function(){tab(j)}})(j);
+$("mprev").onclick=function(){tab(ti-1)};
+$("mnext").onclick=function(){if(ti===4){startQ();show("latihan")}else tab(ti+1)};tab(0);
+function fact(n){var r=1;for(var i=2;i<=n;i++)r*=i;return r}
+$("fin").oninput=function(){var n=parseInt(this.value,10);$("fout").textContent=(isNaN(n)||n<0||n>15)?"?  (isi 0–15)":fact(n).toLocaleString("id-ID")};
+function calc(){var n=parseInt($("cn").value,10),r=parseInt($("cr").value,10);if(isNaN(n)||isNaN(r)||n<0||r<0||r>n||n>15){$("cout").textContent="? (0 ≤ r ≤ n ≤ 15)";return}$("cout").textContent=(fact(n)/(fact(r)*fact(n-r))).toLocaleString("id-ID")}
+$("cn").oninput=calc;$("cr").oninput=calc;
+// kuis
+var Q=[
+["Kombinasi adalah cara memilih objek dari sekumpulan objek dengan …",["urutan diperhatikan","urutan tidak diperhatikan","semua objek dipilih","objek harus berbeda warna","objek disusun melingkar"],1,"Ciri kombinasi: urutan tidak diperhatikan, jadi A+B sama dengan B+A."],
+["Nilai dari 5! adalah …",["20","60","100","120","720"],3,"5! = 5 × 4 × 3 × 2 × 1 = 120."],
+["Nilai dari 5!/3! adalah …",["10","15","20","25","60"],2,"5!/3! = (5 × 4 × 3!)/3! = 5 × 4 = 20."],
+["Rumus kombinasi n objek diambil r objek adalah …",["n!/r!","n!/(n−r)!","n!/(r! × (n−r)!)","r!/(n! × (n−r)!)","(n−r)!/r!"],2,"C(n,r) = n! / (r! × (n−r)!)."],
+["Nilai dari C(8,3) adalah …",["24","48","56","112","336"],2,"C(8,3) = (8 × 7 × 6)/(3 × 2 × 1) = 336/6 = 56."],
+["Dari 7 siswa akan dipilih 3 siswa sebagai petugas piket. Banyak cara memilihnya adalah …",["21","35","42","70","210"],1,"C(7,3) = (7 × 6 × 5)/(3 × 2 × 1) = 210/6 = 35 cara."],
+["Manakah situasi berikut yang merupakan KOMBINASI?",["Memilih ketua dan wakil ketua","Menyusun 3 buku di rak","Memilih 3 anggota tim piket","Menentukan juara 1, 2, dan 3","Membuat kode PIN 4 angka"],2,"Anggota tim piket tidak punya urutan jabatan, jadi memakai kombinasi. Yang lain memperhatikan urutan atau posisi."],
+["Nilai dari C(10,8) adalah …",["10","28","45","90","180"],2,"C(10,8) = C(10,2) = (10 × 9)/(2 × 1) = 45."],
+["Sebanyak 12 siswa saling berjabat tangan, setiap pasangan sekali saja. Banyak jabat tangan adalah …",["24","66","72","132","144"],1,"Jabat tangan A–B sama dengan B–A, sehingga C(12,2) = (12 × 11)/2 = 66."],
+["Dari 5 siswa putra dan 4 siswa putri akan dipilih 3 putra dan 2 putri untuk lomba. Banyak cara memilihnya adalah …",["24","30","60","90","126"],2,"C(5,3) × C(4,2) = 10 × 6 = 60 cara."]];
+var MOT=["Hampir benar! Ayo coba lagi di soal berikutnya, cacingmu pasti makin besar! 💪","Tidak apa-apa salah, itu bagian dari belajar. Baca pembahasannya ya! 🌱","Semangat! Cacing juara selalu bangkit lagi! 🐛✨"];
+function startQ(){st.i=0;st.skor=0;st.ok=0;renderQ()}
+function renderQ(){var q=Q[st.i];st.pick=-1;st.done=false;$("qn").textContent="Soal "+(st.i+1)+"/10";$("sc").textContent="⭐ Poin: "+st.skor;$("qworm").innerHTML=worm(3+st.ok);$("qt").textContent=(st.i+1)+". "+q[0];$("qf").innerHTML="";var o=$("qo");o.innerHTML="";q[1].forEach(function(t,k){var b=document.createElement("button");b.className="opt";b.innerHTML="<i>"+"ABCDE"[k]+"</i><span></span>";b.lastChild.textContent=t;b.onclick=function(){if(st.done)return;st.pick=k;o.childNodes.forEach(function(c){c.classList.remove("sel")});b.classList.add("sel");$("kirim").disabled=false;beep(440,.05)};o.appendChild(b)});$("kirim").classList.remove("hide");$("kirim").disabled=true;$("lanjut").classList.add("hide");$("lanjut").textContent=st.i===9?"LIHAT HASIL 🏆":"LANJUTKAN ➡"}
+$("kirim").onclick=function(){if(st.pick<0||st.done)return;st.done=true;var q=Q[st.i],ok=st.pick===q[2],ch=$("qo").childNodes;ch[q[2]].classList.add("ok");if(!ok)ch[st.pick].classList.add("no");if(ok){st.skor+=10;st.ok++;tune([523,659,784,1047]);$("sc").textContent="⭐ Poin: "+st.skor;$("qworm").innerHTML=worm(3+st.ok)}else{tune([300,220]);}
+$("qf").innerHTML='<div class="fb '+(ok?"ok":"no")+'">'+(ok?'<span class="gift">🎁</span> BENAR! +10 poin, cacingmu bertambah panjang! 🐛':'❌ Belum tepat. '+MOT[st.i%3])+'<br><br>📝 Pembahasan: '+q[3]+'</div>';
+$("kirim").classList.add("hide");$("lanjut").classList.remove("hide")};
+$("lanjut").onclick=function(){if(st.i<9){st.i++;renderQ()}else finish()};
+function finish(){var s=10-st.ok,v=st.skor,m=v>=90?"Luar biasa! Kamu juara kombinasi sejati! 🏆":v>=70?"Bagus sekali! Sedikit lagi kamu jadi juara. 🌟":v>=50?"Cukup baik. Pelajari lagi rumus dan pembahasannya, kamu pasti bisa! 💪":"Jangan menyerah! Baca ulang materi lalu coba lagi, cacingmu menunggu! 🌱";
+$("hn").textContent=st.nama;$("hb").textContent=st.ok;$("hs").textContent=s;$("hv").textContent=v;$("hp").textContent=v+"%";$("hm").textContent=m;$("hworm").innerHTML=worm(3+st.ok);$("pv").textContent=v;tune([523,659,784,1047,784,1047]);show("hasil")}
+$("ulq").onclick=function(){startQ();show("latihan")};
+// refleksi
+var R=[["Apakah kamu sudah memahami pengertian kombinasi?","r",["Sudah paham","Cukup paham","Belum paham"]],["Apakah kamu dapat menggunakan rumus kombinasi dengan benar?","r",["Dapat","Kadang-kadang","Belum dapat"]],["Bagian materi apa yang paling mudah kamu pahami?","s"],["Bagian materi apa yang masih sulit kamu pahami?","s"],["Apakah contoh soal membantu kamu memahami materi kombinasi?","r",["Sangat membantu","Cukup membantu","Kurang membantu"]],["Apakah pembelajaran bertema Worm Zone membuat belajar matematika lebih menyenangkan?","r",["Sangat menyenangkan","Menyenangkan","Biasa saja"]],["Apa kesimpulan yang kamu dapatkan setelah mempelajari kombinasi?","t"]];
+var SEC=["Pengertian kombinasi","Rumus kombinasi","Faktorial","Contoh soal","Beda kombinasi dan permutasi"];
+var h="";R.forEach(function(q,i){h+='<div class="rf"><b>'+(i+1)+'. '+q[0]+'</b><br>';if(q[1]==="r")q[2].forEach(function(o){h+='<label><input type="radio" name="r'+i+'"> '+o+'</label>'});if(q[1]==="s"){h+='<select id="s'+i+'"><option>— pilih —</option>';SEC.forEach(function(o){h+='<option>'+o+'</option>'});h+='</select>'}h+='<textarea rows="2" placeholder="Tulis pendapatmu (opsional)"></textarea></div>'});
+$("rf").innerHTML=h;
+$("rsave").onclick=function(){tune([659,784,988]);$("pn").textContent=st.nama;show("penutup")};
+// penutup
+$("pworm").innerHTML=worm(10)+'<span style="font-size:2.5rem;margin-left:.5rem">🏆</span>';
+$("ulang").onclick=function(){st.skor=0;st.ok=0;$("pv").textContent=0;tab(0);show("tujuan")};
+$("menu").onclick=function(){show("home")};
+})();
+</script>
+</body>
+</html>
